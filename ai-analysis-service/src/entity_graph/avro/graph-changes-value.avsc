@@ -1,0 +1,68 @@
+{
+  "type": "record",
+  "name": "GraphChangeEventValue",
+  "namespace": "com.election.sentiment",
+  "fields": [
+    {"name": "schema_version", "type": "int", "default": 1},
+    {
+      "name": "timestamp",
+      "type": {"type": "long", "logicalType": "timestamp-millis"}
+    },
+    {"name": "article_id", "type": "string"},
+    {
+      "name": "entity_changes",
+      "type": {
+        "type": "array",
+        "items": {
+          "type": "record",
+          "name": "EntityDeltaValue",
+          "fields": [
+            {"name": "id", "type": "string"},
+            {"name": "old_mentions", "type": "int"},
+            {"name": "new_mentions", "type": "int"},
+            {"name": "delta_mentions", "type": "int"},
+            {"name": "old_sentiment", "type": "double"},
+            {"name": "new_sentiment", "type": "double"},
+            {"name": "delta_sentiment", "type": "double"},
+            {"name": "old_centrality", "type": "double"},
+            {"name": "new_centrality", "type": "double"},
+            {"name": "delta_centrality", "type": "double"}
+          ]
+        }
+      },
+      "default": []
+    },
+    {
+      "name": "relationship_changes",
+      "type": {
+        "type": "array",
+        "items": {
+          "type": "record",
+          "name": "RelationshipDeltaValue",
+          "fields": [
+            {"name": "source", "type": "string"},
+            {"name": "target", "type": "string"},
+            {"name": "old_strength", "type": "double"},
+            {"name": "new_strength", "type": "double"},
+            {"name": "delta_strength", "type": "double"},
+            {"name": "old_joint_sentiment", "type": "double"},
+            {"name": "new_joint_sentiment", "type": "double"},
+            {"name": "delta_joint_sentiment", "type": "double"}
+          ]
+        }
+      },
+      "default": []
+    },
+    {
+      "name": "processing_metrics",
+      "type": {
+        "type": "record",
+        "name": "ChangeProcessingMetricsValue",
+        "fields": [
+          {"name": "extraction_ms", "type": "int"},
+          {"name": "graph_update_ms", "type": "int"}
+        ]
+      }
+    }
+  ]
+}

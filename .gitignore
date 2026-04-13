@@ -1,0 +1,58 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual Environment
+venv/
+.venv/
+env/
+
+# Environment Variables & Secrets
+.env
+.env.local
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Dist / Build
+dist/
+build/
+*.egg-info/
+coverage/
+*.tsbuildinfo
+
+# Node.js / JavaScript
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.npm/
+.pnpm-store/
+.yarn/
+.cache/
+.next/
+.nuxt/
+.svelte-kit/
+out/
+
+# Logs
+*.log
+logs/
+
+# Runtime
+pids/
+*.pid
+producer.state
+
+# OS
+.DS_Store
+Thumbs.db
